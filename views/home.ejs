@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tale Teller | Your short story partner</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#56223e;background:radial-gradient(ellipse at 50% 38%,#fffcf6 0%,#fff1f4 51%,#fbdce8 100%);min-height:100vh;font:16px/1.5 Georgia,serif}
+button,select,textarea{font:inherit;color:inherit}
+button,select{cursor:pointer;border:1px solid #e6b4c7;background:#fff9fa;border-radius:24px;padding:9px 16px;font:14px Arial,sans-serif}
+button:hover{background:#ffe2ed}
+:focus-visible{outline:3px solid #aa3362;outline-offset:3px}
+header, .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{max-width:1100px;margin:auto;padding:24px 5%}
+strong{font-size:23px;letter-spacing:-.7px}
+main{max-width:800px;margin:auto;padding:0 20px 32px}
+.intro{text-align:center;margin:3vh auto 26px}
+svg{width:210px;display:block;margin:auto}
+h1{font-weight:400;letter-spacing:-.06em;font-size:clamp(50px,8vw,84px);line-height:1.12;margin:0}
+i{color:#b33366}
+h2{font-size:clamp(21px,4vw,29px);font-weight:400;font-style:italic;margin:3px 0 8px}
+.intro p,small,label{font:15px/1.5 Arial,sans-serif;color:#87516b}
+.intro p{margin:0}
+.starters{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.starters button{background:#fffafaac;border-radius:18px;text-align:left;font:19px/1.25 Georgia,serif;padding:19px 16px}
+.starters button:hover{background:#ffdaea}
+span{display:block;text-transform:uppercase;letter-spacing:2px;font: bold 11px Arial;color:#aa3564;margin-bottom:9px}
+.box,article{background:#fffdfb;border:1px solid #ebc2d0;border-radius:22px;padding:18px;box-shadow:0 10px 30px #9933540c}
+textarea{display:block;resize:vertical;border:0;width:100%;font-size:18px;background:transparent;padding:5px}
+textarea::placeholder{color:#94657a}
+.row{padding-top:12px;border-top:1px solid #f2dbe4;flex-wrap:wrap}
+select{border:none;background:#fceaf2;max-width:100%;font-size:13px}
+.send{background:#a82b5c;color:white;border:none;font-weight:bold;padding:13px 22px}
+.send:hover{background:#842049}
+article{padding:clamp(18px,4vw,38px);margin:14px 0 24px}
+.story{white-space:pre-wrap;font:20px/1.7 Georgia,serif;overflow-wrap:anywhere;margin:14px 0 0}
+.request{text-align:right;overflow-wrap:anywhere;font-style:italic;font-size:19px;margin:20px 4px 8px}
+#more{margin-bottom:14px}
+@media(max-width:540px){header{padding:16px}.intro{margin:0 auto 18px}svg{width:150px}.starters{grid-template-columns:1fr;gap:7px}.starters button{padding:12px;font-size:16px}span{display:inline-block;min-width:87px;letter-spacing:1px;margin:0}.send{flex:auto;padding:12px}.box{padding:12px}main{padding:0 14px 20px}label{display:none}.story{font-size:18px}}
+</style>
+</head>
+<body>
+<header><strong>Tale <i>Teller</i></strong>
+<% if(chats.length){ %>
+<form action="/reset" method="post" onsubmit="return confirm('Start fresh? You will lose access to this story in this browser.')"><button>New story</button></form>
+<% } else { %><small>By Mahnoor</small><% } %>
+</header>
+<main>
+<% if(!chats.length){ %>
+<section class="intro">
+<svg viewBox="0 0 240 136" aria-hidden="true">
+<ellipse cx="120" cy="119" rx="94" ry="8" fill="#f7c8d7"/>
+<g stroke="#832f54" stroke-width="2" stroke-linejoin="round">
+<path fill="#ce5481" d="M120 89Q71 59 21 77L34 115Q77 104 120 122Q163 104 206 115L219 77Q169 59 120 89Z"/>
+<path fill="#ffe3dc" d="M120 87Q80 59 29 72L41 108Q87 100 120 119Q153 100 199 108L211 72Q160 59 120 87Z"/>
+<path fill="#fffaf0" d="M120 81Q92 55 39 62L49 100Q91 95 120 117Q149 95 191 100L201 62Q148 55 120 81Z"/>
+<path d="M120 81V117M59 73Q88 72 106 84M62 82Q89 81 106 93M181 73Q152 72 134 84M178 82Q151 81 134 93" fill="none" stroke="#d78ba2"/>
+<path fill="#ffcb79" d="M132 9A25 25 0 1 0 146 49A27 27 0 0 1 132 9Z"/>
+</g>
+<path id="star" fill="#b43968" d="M76 19Q78 33 89 34Q78 35 76 49Q74 35 63 34Q74 33 76 19"/>
+<use href="#star" x="103" y="1"/><use href="#star" transform="translate(109 1) scale(.56)"/><use href="#star" transform="translate(11 22) scale(.45)"/>
+</svg>
+<h1>Tale <i>Teller</i></h1>
+<h2>Your short story partner</h2>
+<p>Get into the habit of reading with Mahnoor’s AI chatbot.</p>
+</section>
+<% } %>
+<% chats.forEach((c,i)=>{ %>
+<section <%= i===chats.length-1 ? 'id="latest"' : '' %>>
+<p class="request" dir="auto"><%= c.user_prompt %></p>
+<article><small>Tale Teller &nbsp; / &nbsp; <%= c.model %></small><p dir="auto" class="story"><%= c.ai_response %></p></article>
+</section>
+<% }) %>
+<form id="write" action="/new" method="post">
+<% if(!chats.length){ %>
+<div class="starters">
+<button type="button" data-idea="Tell me a fantasy about a library that opens only when the moon is full."><span>Fantasy</span>The moonlit library</button>
+<button type="button" data-idea="Tell me a mystery about a letter that arrives ten years before it was written."><span>Mystery</span>A letter from tomorrow</button>
+<button type="button" data-idea="Tell me a gentle love story about two strangers who leave notes in the same book."><span>Romance</span>Notes in the margins</button>
+</div>
+<% } else { %><button type="button" id="more" data-idea="Continue the story from the last scene.">Continue the story</button><% } %>
+<div class="box">
+<textarea name="prompt" rows="2" required maxlength="2000" aria-label="Story idea" placeholder="<%= chats.length ? 'What happens next?' : 'Choose a story above or write your own idea…' %>"></textarea>
+<div class="row"><div><label for="model">Model </label>
+<select id="model" name="model" aria-label="Gemini model">
+<% for(const m of models){ %><option value="<%= m %>" <%= m===selected?'selected':'' %>><%= m==='gemini-3.5-flash-lite'?'Gemini 3.5 Flash Lite':'Gemini 3.8 Flash' %></option><% } %>
+</select></div><button class="send" type="submit"><%= chats.length?'Send':'Tell me a story' %></button></div>
+</div>
+</form>
+</main>
+<script>
+const form=document.querySelector('#write'), input=form.elements.prompt;
+document.querySelectorAll('[data-idea]').forEach(b=>b.onclick=()=>{input.value=b.dataset.idea;form.requestSubmit()});
+form.onsubmit=()=>{if(!input.value.trim()){input.value='';input.reportValidity();return false}
+form.querySelectorAll('button').forEach(b=>b.disabled=true);
+form.querySelector('.send').textContent='Writing…'};
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+document.getElementById('latest')?.scrollIntoView();
+</script>
+</body></html>
